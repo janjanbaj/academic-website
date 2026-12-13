@@ -5,6 +5,7 @@ date: 2026-01-17
 Here are the shows that I have watched in recent memory:
 
 # 2026:
+- Two and a Half Men - Season 1-3
 - The Diplomat - Season 4
 - Andor ⭐:
     - Absolute Cinema. 
@@ -17,8 +18,7 @@ Here are the shows that I have watched in recent memory:
     - Absolute Cinema.
     - always a new perspective to gain watching this show at different points in life. 
 
-- Rectify - Season 1
-
+- Rectify - Season 1 [Did not complete]
 - House of the Dragon - Season 3
 - Dutton Ranch - Season 1: Stopped Watching for now. 
 - Sath Rents Flats - Season 1: Stopped Watching for now. 
@@ -100,3 +100,4 @@ Here are the shows that I have watched in recent memory:
 - Shōgun
 - Sherlock
 - Wednesday
+- The Queen's Gambit
