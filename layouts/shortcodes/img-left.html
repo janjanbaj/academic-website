@@ -20,8 +20,12 @@
   }
 </style>
 
+{{- $src := .Get "src" -}}
+{{- if not (urls.Parse $src).IsAbs -}}
+  {{- $src = strings.TrimPrefix "/" (strings.TrimPrefix "./" $src) | relURL -}}
+{{- end -}}
 <img 
-  src="{{ .Get "src" }}" 
+  src="{{ $src }}" 
   alt="{{ .Get "alt" }}" 
   class="img-left"
 >
