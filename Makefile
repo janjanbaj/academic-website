@@ -12,6 +12,8 @@ all: build
 
 # 1. Build the site and immediately fix permissions
 build: clean
+	@echo "Compiling Typst blocks..."
+	python3 scripts/compile-typst.py
 	@echo "Building Hugo site..."
 	$(HUGO_BIN)
 	docker compose restart

@@ -1,0 +1,9 @@
+{{- $hash := sha256 (strings.TrimSpace .Inner) -}}
+<div class="typst-block">
+  <img
+    src="{{ printf "typst/%s.svg" $hash | relURL }}"
+    alt="Typst rendered block"
+    class="typst-svg"
+    loading="lazy"
+  />
+</div>

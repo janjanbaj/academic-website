@@ -77,3 +77,22 @@
   margin-left: 0;
   padding-left: 0;
 }
+
+/* Rendered Typst SVG blocks */
+.typst-block {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--accent, #ffa86a);
+  background: rgba(255, 255, 255, 0.02);
+  overflow-x: auto;
+}
+
+.typst-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
