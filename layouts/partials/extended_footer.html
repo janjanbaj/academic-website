@@ -92,3 +92,18 @@
 })();
 </script>
 {{ end }}
+
+<link rel="stylesheet" href="{{ "css/gol.css" | relURL }}">
+<button
+  id="gol-switch"
+  type="button"
+  aria-pressed="false"
+  aria-label="Toggle Game of Life background"
+  title="Toggle Game of Life"
+>
+  <span class="gol-led" aria-hidden="true"></span>
+  <span class="gol-label">GOL</span>
+  <span class="gol-track" aria-hidden="true"><span class="gol-thumb"></span></span>
+</button>
+<canvas id="game-of-life-canvas" aria-hidden="true"></canvas>
+<script src="{{ "js/life.js" | relURL }}"></script>

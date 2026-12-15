@@ -1,6 +1,2 @@
-<link rel="stylesheet" href="{{ "css/gol.css" | relURL }}">
-<div class="gol-canvas">
-  <canvas id="game-of-life-canvas"></canvas>
-  {{ .Inner | markdownify }}
-</div>
-<script src="{{ "js/life.js" | relURL }}"></script>
+{{- /* GOL canvas and toggle switch are rendered globally in layouts/partials/extended_footer.html */ -}}
+{{ .Inner | markdownify }}
