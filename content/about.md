@@ -4,7 +4,6 @@ draft: false
 ---
 
 
-I am Janeet Bajracharya and this is my website that is under construction!
 {{< img-left src="/images/me.jpg" alt="Janeet Bajracharya" >}}
 
 
