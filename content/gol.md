@@ -40,7 +40,7 @@ $ G_(t+1)[i, j] = cases(
   fill: rgb(255, 255, 255, 10),
   width: 100%,
 )[#raw("init G[0..C-1][0..R-1] uniformly at random in {0, 1, 2}
-loop every 100ms while GOL switch is ON:
+loop every 100ms while not paused:
   next <- copy(G)
   for i in 0 .. C-1:
     for j in 0 .. R-1:

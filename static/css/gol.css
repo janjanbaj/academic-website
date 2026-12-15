@@ -8,3 +8,41 @@
   pointer-events: none; /* KEY: Allows clicks to pass through to the site below */
   opacity: 0.3; /* Make it subtle/faint like Google's */
 }
+
+.gol-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0 1.25rem 0;
+}
+
+.gol-btn {
+  padding: 0.4rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--foreground, #eceae5);
+  background-color: var(--background, #1a170f);
+  border: 2px solid var(--accent, #ffa86a);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--accent, #ffa86a);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+
+.gol-btn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.gol-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--accent, #ffa86a);
+}
+
+.gol-btn[aria-pressed="true"] {
+  background-color: var(--accent, #ffa86a);
+  color: var(--background, #1a170f);
+}

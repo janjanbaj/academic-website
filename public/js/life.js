@@ -7,8 +7,12 @@
     const canvas = document.getElementById('game-of-life-canvas');
     if (!canvas) return;
 
+    const pauseBtn = document.getElementById('gol-pause-btn');
+    const clearBtn = document.getElementById('gol-clear-btn');
+    const restartBtn = document.getElementById('gol-restart-btn');
+
     const ctx = canvas.getContext('2d');
-    const colors = [getRandomHexColorConcise(), getRandomHexColorConcise(), getRandomHexColorConcise()];
+    let colors = [getRandomHexColorConcise(), getRandomHexColorConcise(), getRandomHexColorConcise()];
 
     // Configurationn
     const cellSize = 10; // Size of the squares
@@ -18,8 +22,9 @@
 
     let grid = [];
     let cols, rows;
-    let animationId;
+    let animationId = null;
     let lastTime = 0;
+    let isPaused = false;
 
     function resize() {
         canvas.width = window.innerWidth;
@@ -134,6 +139,7 @@
     }
 
     function loop(timestamp) {
+        if (isPaused) return;
         if (timestamp - lastTime > updateInterval) {
             update_spirals();
             draw();
@@ -142,9 +148,53 @@
         animationId = requestAnimationFrame(loop);
     }
 
+    function setPaused(paused) {
+        isPaused = paused;
+        if (pauseBtn) {
+            pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+            pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        }
+        if (paused) {
+            if (animationId !== null) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+        } else if (animationId === null) {
+            lastTime = 0;
+            animationId = requestAnimationFrame(loop);
+        }
+    }
+
+    function clearCanvas() {
+        setPaused(true);
+        grid = new Array(cols).fill(null).map(() => new Array(rows).fill(0));
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function restart() {
+        colors = [getRandomHexColorConcise(), getRandomHexColorConcise(), getRandomHexColorConcise()];
+        initGridSpirals();
+        draw();
+        setPaused(false);
+    }
+
+    if (pauseBtn) {
+        pauseBtn.addEventListener('click', function() {
+            setPaused(!isPaused);
+        });
+    }
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', clearCanvas);
+    }
+
+    if (restartBtn) {
+        restartBtn.addEventListener('click', restart);
+    }
+
     // Initialize
     window.addEventListener('resize', resize);
     resize(); // Sets size and inits grid
-    requestAnimationFrame(loop);
+    animationId = requestAnimationFrame(loop);
 
 })();

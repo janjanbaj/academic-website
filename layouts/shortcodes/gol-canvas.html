@@ -1,6 +1,11 @@
 <link rel="stylesheet" href="{{ "css/gol.css" | relURL }}">
 <div class="gol-canvas">
   <canvas id="game-of-life-canvas"></canvas>
+  <div class="gol-controls" role="group" aria-label="Game of Life controls">
+    <button id="gol-pause-btn" class="gol-btn" type="button" aria-pressed="false">Pause</button>
+    <button id="gol-clear-btn" class="gol-btn" type="button">Clear</button>
+    <button id="gol-restart-btn" class="gol-btn" type="button">Restart</button>
+  </div>
   {{ .Inner | markdownify }}
 </div>
 <script src="{{ "js/life.js" | relURL }}"></script>

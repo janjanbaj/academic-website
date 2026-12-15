@@ -14,7 +14,7 @@ CONTENT_DIR = ROOT / "content"
 OUT_DIR = ROOT / "static" / "typst"
 
 TYPST_PREAMBLE = """\
-#set page(width: auto, height: auto, margin: 12pt, fill: none)
+#set page(width: 540pt, height: auto, margin: 12pt, fill: none)
 #set text(fill: rgb("#eceae5"), size: 11pt)
 """
 
