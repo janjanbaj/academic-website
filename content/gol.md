@@ -19,7 +19,7 @@ Let $G_t in {0, 1, ..., K - 1}^(C times R)$ be the toroidal grid at step $t$ wit
 
 For each cell $(i, j)$, its target successor state is $s^* = (G_t[i, j] + 1) mod K$, and its Moore neighborhood count of $s^*$ is:
 
-$ N_t(i, j) = sum_(Delta x in {-1, 0, 1}) sum_(Delta y in {-1, 0, 1}) bb(1)[ G_t[(i + Delta x) mod C, (j + Delta y) mod R] = s^* ] $
+$ N_t(i, j) = sum_(Delta x in {-1, 0, 1}) sum_(Delta y in {-1, 0, 1}) bb(1)[ G_t [(i + Delta x) mod C, (j + Delta y) mod R] = s^* ] $
 
 where $(Delta x, Delta y) != (0, 0)$. The update rule is:
 
