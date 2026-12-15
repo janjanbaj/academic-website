@@ -1,9 +1,9 @@
 ---
 title: Projects
-date: 2026-01-27
 ---
 
-= ERP:
-ERP is an attempt at creating a module based, incremental, enterprise resource planning and operations software for [International Electronics Concern Nepal](https://iec.com.np). Based on Go-Lang (Echo, Pocketbase/Sqlite) Backend with a Svelte Frontend, ERP is currently a warehouse management, and  managed printing serevice tool that fills in the gaps that are not covered by traditional ERPs and Accounting Software.
 
+# Zed-Typst-Preview [link](https://github.com/janjanbaj/zed-typst-preview)
+![Zed-Typst-Preview-Preview](./images/projects/zed-typst-preview.gif)
 
+A re-make of [typst-preview.nvim](https://github.com/chomosuke/typst-preview.nvim) for [Zed](https://zed.dev/). Renders Markdowns with Typst and LaTeX, Typst (.typ) Files, and LaTeX (.tex) files.
