@@ -3,9 +3,10 @@ title: "GOL"
 date: 2025-10-24
 ---
 
-Toggle the **GOL** switch in the top-right corner of any page to run the cellular automaton overlay across the site.
+{{< gol-canvas >}}
+{{< /gol-canvas >}}
 
-Rather than standard 2-state Conway's Game of Life alone, the background effect runs a **3-state Cyclic Cellular Automaton** (`update_spirals` in `life.js`), which self-organizes from uniform random noise into rotating spiral waves on a toroidal grid.
+Rather than standard 2-state Conway's Game of Life alone, this page runs a **3-state Cyclic Cellular Automaton** (`update_spirals` in `life.js`), which self-organizes from uniform random noise into rotating spiral waves on a toroidal grid.
 
 ```typst
 #set text(size: 10.5pt)

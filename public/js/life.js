@@ -5,12 +5,10 @@
 
 
     const canvas = document.getElementById('game-of-life-canvas');
-    const toggleBtn = document.getElementById('gol-switch');
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
-    const STORAGE_KEY = 'gol-enabled';
-    let colors = [getRandomHexColorConcise(), getRandomHexColorConcise(), getRandomHexColorConcise()];
+    const colors = [getRandomHexColorConcise(), getRandomHexColorConcise(), getRandomHexColorConcise()];
 
     // Configurationn
     const cellSize = 10; // Size of the squares
@@ -20,9 +18,8 @@
 
     let grid = [];
     let cols, rows;
-    let animationId = null;
+    let animationId;
     let lastTime = 0;
-    let isRunning = false;
 
     function resize() {
         canvas.width = window.innerWidth;
@@ -137,7 +134,6 @@
     }
 
     function loop(timestamp) {
-        if (!isRunning) return;
         if (timestamp - lastTime > updateInterval) {
             update_spirals();
             draw();
@@ -146,63 +142,9 @@
         animationId = requestAnimationFrame(loop);
     }
 
-    function updateSwitchUI(active) {
-        if (toggleBtn) {
-            toggleBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        }
-    }
-
-    function start() {
-        if (isRunning) return;
-        isRunning = true;
-        colors = [getRandomHexColorConcise(), getRandomHexColorConcise(), getRandomHexColorConcise()];
-        canvas.classList.add('is-active');
-        resize();
-        lastTime = 0;
-        updateSwitchUI(true);
-        animationId = requestAnimationFrame(loop);
-    }
-
-    function stop() {
-        if (!isRunning) return;
-        isRunning = false;
-        if (animationId !== null) {
-            cancelAnimationFrame(animationId);
-            animationId = null;
-        }
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        canvas.classList.remove('is-active');
-        updateSwitchUI(false);
-    }
-
     // Initialize
-    window.addEventListener('resize', function() {
-        if (isRunning) resize();
-    });
-
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', function() {
-            const nextState = !isRunning;
-            try {
-                localStorage.setItem(STORAGE_KEY, String(nextState));
-            } catch (e) {}
-            if (nextState) {
-                start();
-            } else {
-                stop();
-            }
-        });
-    }
-
-    let savedState = false;
-    try {
-        savedState = localStorage.getItem(STORAGE_KEY) === 'true';
-    } catch (e) {}
-
-    if (savedState) {
-        start();
-    } else {
-        updateSwitchUI(false);
-    }
+    window.addEventListener('resize', resize);
+    resize(); // Sets size and inits grid
+    requestAnimationFrame(loop);
 
 })();

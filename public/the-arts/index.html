@@ -13,10 +13,4 @@ A surface level analysis suplemented by a few instagram reels, these composition
           <img id="mosaic-modal-content">
           <div id="mosaic-modal-caption"></div>
         `,document.body.appendChild(t);const n=document.getElementById("mosaic-modal-close");n.onclick=e,t.onclick=function(n){n.target===t&&e()},document.addEventListener("keydown",function(t){t.key==="Escape"&&e()})}return t}function s(e,t){const s=n(),o=document.getElementById("mosaic-modal-content"),i=document.getElementById("mosaic-modal-caption");s.style.display="flex",o.src=e,i.innerHTML=t,document.body.classList.add("modal-open")}function e(){const e=document.getElementById("mosaic-modal");e&&(e.style.display="none",document.body.classList.remove("modal-open"))}function t(){const e=document.getElementById("mosaic-1");if(!e)return;const t=e.getElementsByTagName("img");for(let e of t)e.parentElement&&e.parentElement.tagName==="P"&&(e.parentElement.style.breakInside="avoid",e.parentElement.style.display="inline-block",e.parentElement.style.width="100%"),e.addEventListener("click",function(){s(this.src,this.alt)})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t):t()})()</script></div></div></article></div><footer class=footer><div class=footer__inner><div class=copyright><span>© 2026 Powered by <a href=https://gohugo.io>Hugo</a></span>
-<span>:: <a href=https://github.com/panr/hugo-theme-terminal target=_blank>Theme</a> made by <a href=https://github.com/panr target=_blank>panr</a></span></div></div></footer><script type=text/javascript src=/academic-website/bundle.min.js></script><link rel=stylesheet href=/academic-website/css/gol.css><button id=gol-switch type=button aria-pressed=false aria-label="Toggle Game of Life background" title="Toggle Game of Life">
-<span class=gol-led aria-hidden=true></span>
-<span class=gol-label>GOL</span>
-<span class=gol-track aria-hidden=true><span class=gol-thumb></span></span>
-</button>
-<canvas id=game-of-life-canvas aria-hidden=true></canvas>
-<script src=/academic-website/js/life.js></script></div></body></html>
+<span>:: <a href=https://github.com/panr/hugo-theme-terminal target=_blank>Theme</a> made by <a href=https://github.com/panr target=_blank>panr</a></span></div></div></footer><script type=text/javascript src=/academic-website/bundle.min.js></script></div></body></html>

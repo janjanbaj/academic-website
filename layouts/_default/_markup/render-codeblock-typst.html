@@ -1,4 +1,4 @@
-{{- $hash := sha256 (strings.TrimSpace .Inner) -}}
+{{- $hash := sha256 (trim .Inner " \t\r\n") -}}
 <div class="typst-block">
   <img
     src="{{ printf "typst/%s.svg" $hash | relURL }}"
